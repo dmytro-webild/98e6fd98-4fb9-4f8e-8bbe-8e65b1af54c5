@@ -8,6 +8,14 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand="أثاث طرابلس"
+          navItems={[
+            { name: "الرئيسية", href: "#hero" },
+            { name: "الكاتالوج", href: "#catalogue" },
+            { name: "من نحن", href: "#about" },
+            { name: "الأسئلة الشائعة", href: "#faq-plus-accordion" },
+          ]}
+          menuText="القائمة"
+          closeText="إغلاق"
           cta={{
             text: "تواصل معنا",
             href: "#contact-plum-form"
@@ -30,23 +38,23 @@ export default function Layout() {
               links: [
                 {
                   text: "غرف النوم",
-                  href: "#statement"
+                  href: "#catalogue"
                 },
                 {
                   text: "الصالونات",
-                  href: "#statement"
+                  href: "#catalogue"
                 },
                 {
                   text: "السفر",
-                  href: "#statement"
+                  href: "#catalogue"
                 },
                 {
                   text: "المطابخ",
-                  href: "#statement"
+                  href: "#catalogue"
                 },
                 {
                   text: "المكاتب",
-                  href: "#statement"
+                  href: "#catalogue"
                 }
               ]
             },

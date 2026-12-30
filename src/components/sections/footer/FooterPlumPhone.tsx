@@ -59,27 +59,28 @@ const FooterPlumPhone = ({
               <path d="M20 4 V36 M4 20 H36 M8.7 8.7 L31.3 31.3 M31.3 8.7 L8.7 31.3" stroke="currentColor" strokeWidth={1} strokeLinecap="round" fill="none" />
               <circle cx="20" cy="20" r="3" stroke="currentColor" strokeWidth={1} fill="none" />
             </svg>
-            <p className="mt-6 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70">{brand}</p>
+            <p className="mt-6 text-[length:var(--text-label)] opacity-70">{brand}</p>
           </>
         )}
         <motion.div initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.3 }} className="mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]">
           <motion.a
             href={telHref(phone)}
+            dir="ltr"
             variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE_OUT } } }}
-            className="block text-balance text-[length:min(var(--text-display),11vw)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+            className="inline-block text-balance text-[length:min(var(--text-display),11vw)] leading-[var(--heading-leading)] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [unicode-bidi:isolate] [overflow-wrap:anywhere]"
           >
             {phone}
           </motion.a>
         </motion.div>
         {email && (
-          <a href={mailHref(email)} className="btn-link mt-[clamp(1.5rem,3vw,2.5rem)] [overflow-wrap:anywhere]">
+          <a href={mailHref(email)} dir="ltr" className="btn-link mt-[clamp(1.5rem,3vw,2.5rem)] [unicode-bidi:isolate] [overflow-wrap:anywhere]">
             {email}
           </a>
         )}
         {address.length > 0 && (
           <div className="mt-6 flex flex-col gap-1">
             {address.map((line, index) => (
-              <p key={index} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
+              <p key={index} className="text-[length:var(--text-small)] leading-[1.6] opacity-80">
                 {line}
               </p>
             ))}
@@ -90,12 +91,12 @@ const FooterPlumPhone = ({
       <div className="mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           {columns.length > 0 && (
-            <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-8 lg:flex lg:gap-[clamp(2rem,5vw,5rem)]">
+            <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-8 text-right lg:flex lg:gap-[clamp(2rem,5vw,5rem)]">
               {columns.map((column, index) => (
-                <nav key={index} aria-label={column.title} className="flex min-w-0 flex-col gap-3">
-                  <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{column.title}</p>
+                <nav key={index} aria-label={column.title} className="flex min-w-0 flex-col items-start gap-3 text-right">
+                  <p className="text-[length:var(--text-label)] font-semibold opacity-60">{column.title}</p>
                   {column.links.map((link, linkIndex) => (
-                    <a key={linkIndex} href={link.href} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] [overflow-wrap:anywhere]">
+                    <a key={linkIndex} href={link.href} className="text-[length:var(--text-label)] transition-opacity duration-300 hover:opacity-70 [overflow-wrap:anywhere]">
                       {link.text}
                     </a>
                   ))}
@@ -103,11 +104,11 @@ const FooterPlumPhone = ({
               ))}
             </div>
           )}
-          <div className="flex flex-col items-start gap-4 lg:items-end">
+          <div className="flex flex-col items-start gap-4 text-right lg:items-end lg:text-left">
             <button type="button" onClick={toTop} className="btn-link">
               {toTopText}
             </button>
-            {legal && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{legal}</p>}
+            {legal && <p className="text-[length:var(--text-label)] opacity-60">{legal}</p>}
           </div>
         </div>
       </div>

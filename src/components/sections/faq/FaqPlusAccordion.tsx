@@ -23,7 +23,7 @@ const EASE_IN_OUT: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
 const Hairline = ({ progress, range, reduce, className }: { progress: MotionValue<number>; range: [number, number]; reduce: boolean; className?: string }) => {
   const scaleX = useTransform(progress, range, [0, 1]);
-  return <motion.div aria-hidden="true" style={reduce ? undefined : { scaleX }} className={cn("absolute inset-x-0 h-px origin-left bg-foreground/25", className)} />;
+  return <motion.div aria-hidden="true" style={reduce ? undefined : { scaleX }} className={cn("absolute inset-x-0 h-px origin-right bg-foreground/25", className)} />;
 };
 
 const FaqPlusAccordion = ({
@@ -68,9 +68,9 @@ const FaqPlusAccordion = ({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left uppercase [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-right leading-[1.35] [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                   >
-                    <div className="[clip-path:inset(-0.3em_0_0)] pb-[0.08em]">
+                    <div className="[clip-path:inset(-0.35em_0_0)] pb-[0.12em]">
                       <motion.div variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}>
                         {item.title}
                       </motion.div>
@@ -95,10 +95,10 @@ const FaqPlusAccordion = ({
                       className="overflow-hidden"
                     >
                       <motion.p
-                        initial={reduce ? false : { clipPath: "inset(-10% 100% -10% 0%)" }}
+                        initial={reduce ? false : { clipPath: "inset(-10% 0% -10% 100%)" }}
                         animate={{ clipPath: "inset(-10% 0% -10% 0%)" }}
                         transition={{ duration: 1.2, ease: EASE_IN_OUT, delay: 0.15 }}
-                        className="max-w-[40rem] pb-6 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
+                        className="max-w-[40rem] pb-6 text-right text-[length:var(--text-body)] leading-[1.7] text-muted-foreground"
                       >
                         {item.description}
                       </motion.p>

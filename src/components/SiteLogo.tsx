@@ -19,7 +19,7 @@ const SiteLogo = ({ src, alt, className, style, ref, phoneMark, ...rest }: Compo
     <svg
       ref={ref as unknown as Ref<SVGSVGElement>}
       viewBox={isMark ? "0 -91 112 112" : "0 -91 623.7 112"}
-      preserveAspectRatio={/object-center|w-full/.test(className ?? "") && !/object-left/.test(className ?? "") ? "xMidYMid meet" : "xMinYMid meet"}
+      preserveAspectRatio={/object-center|w-full/.test(className ?? "") && !/object-left/.test(className ?? "") ? "xMidYMid meet" : "xMaxYMid meet"}
       fill="currentColor"
       role={isMark ? undefined : "img"}
       aria-label={isMark ? undefined : alt}

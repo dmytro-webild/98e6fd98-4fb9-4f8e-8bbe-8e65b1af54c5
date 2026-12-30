@@ -1,6 +1,7 @@
 import HeroArchPoster from "@/components/sections/hero/HeroArchPoster";
 import ServicesNightList from "@/components/sections/features/ServicesNightList";
 import StatementPlusConcept from "@/components/sections/statement/StatementPlusConcept";
+import CatalogGrid from "@/components/sections/catalog/CatalogGrid";
 import AboutArchCurve from "@/components/sections/about/AboutArchCurve";
 import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
@@ -65,6 +66,10 @@ export default function HomePage() {
           title="اختر حسب الغرفة بين خمسة أقسام تضم غرف نوم، صالونات، سفر، مطابخ ومكاتب"
           description="تشكيلة متكاملة لتأثيث منزلك بالكامل، تجمع بين هدوء غرف النوم، دفء الصالونات، طاولات السفر العائلية، عملية المطابخ الخشبية وتنظيم المكاتب."
         />
+      </div>
+
+      <div id="catalogue" data-webild-section="CatalogGrid" data-webild-section-id="CatalogGrid-1" data-section="catalogue">
+        <CatalogGrid />
       </div>
 
       <div id="about" data-webild-section="AboutArchCurve" data-webild-section-id="AboutArchCurve-1" data-section="about">
