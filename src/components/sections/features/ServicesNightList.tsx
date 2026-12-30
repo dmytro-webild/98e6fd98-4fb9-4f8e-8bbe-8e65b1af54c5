@@ -41,7 +41,7 @@ const Ring = ({ text, href }: { text: string; href: string }) => (
         className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
       />
     </svg>
-    <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{text}</p>
+    <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] leading-[1.35]">{text}</p>
   </a>
 );
 
@@ -123,7 +123,7 @@ const ServicesNightList = ({
         ))}
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35),rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.55))]" />
 
-        <ul className="absolute left-[var(--gutter)] top-[clamp(6.5rem,16svh,9rem)] flex flex-col gap-[clamp(0.5rem,1vw,0.875rem)] lg:left-auto lg:right-[14vw]">
+        <ul className="absolute right-[var(--gutter)] top-[clamp(6.5rem,16svh,9rem)] flex flex-col gap-[clamp(0.5rem,1vw,0.875rem)] lg:right-[14vw]">
           {items.map((item, i) => (
             <li key={i} className="[clip-path:inset(-0.75rem_0_0)]">
               <motion.h3
@@ -135,14 +135,14 @@ const ServicesNightList = ({
                   type="button"
                   aria-pressed={i === active}
                   onClick={() => select(i)}
-                  className={`relative block cursor-pointer whitespace-nowrap pb-[0.6rem] text-left text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)] uppercase leading-[1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-40"}`}
+                  className={`relative block cursor-pointer whitespace-nowrap pb-[0.6rem] text-right text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)] leading-[1.2] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-40"}`}
                 >
                   {item.title}
                   {i === active && (
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-px bg-white/25">
                       <span
                         ref={barRef}
-                        className="block h-full origin-left bg-white"
+                        className="block h-full origin-right bg-white"
                         style={{ transform: reduce || count < 2 ? "scaleX(1)" : "scaleX(0)" }}
                       />
                     </span>
@@ -154,21 +154,21 @@ const ServicesNightList = ({
         </ul>
 
         <div className="absolute inset-x-0 bottom-[clamp(1.5rem,7svh,4rem)] mx-auto flex w-[var(--container)] flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div aria-live="polite" className="min-h-[1px] max-w-[36rem] lg:ml-[10vw]">
+          <div aria-live="polite" className="min-h-[1px] max-w-[36rem] text-right lg:mr-[10vw]">
             <AnimatePresence mode="wait" initial={false}>
               {seen && current && (
                 <motion.div key={active} initial="enter" animate="show" exit="leave" className="flex flex-col gap-4">
                   <div className="overflow-hidden">
-                    <motion.p variants={rise(0)} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">
+                    <motion.p variants={rise(0)} className="text-[length:var(--text-label)] font-semibold">
                       {current.title}
                     </motion.p>
                   </div>
                   {words.length > 0 && (
-                    <div className="font-[family-name:var(--font-heading)] text-[length:clamp(1.5rem,1rem+1.3vw,2.25rem)] uppercase leading-[1.05] [text-indent:3em]">
+                    <div className="font-[family-name:var(--font-heading)] text-[length:clamp(1.5rem,1rem+1.3vw,2.25rem)] leading-[1.25] [text-indent:2em]">
                       <p className="sr-only">{current.description}</p>
                       {words.map((word, i) => (
                         <Fragment key={i}>
-                          <div aria-hidden="true" className="inline-block overflow-hidden -mt-[0.3em] pt-[0.3em] pb-[0.06em] align-top [text-indent:0]">
+                          <div aria-hidden="true" className="inline-block overflow-hidden -mt-[0.35em] pt-[0.35em] pb-[0.12em] align-top [text-indent:0]">
                             <motion.div variants={rise(0.1 + i * 0.02)} className="inline-block">
                               {word}
                             </motion.div>

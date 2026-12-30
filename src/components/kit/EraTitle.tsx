@@ -13,7 +13,7 @@ type EraTitleProps = {
   text?: string;
   script?: string;
   as?: "h1" | "h2" | "h3" | "p";
-  align?: "center" | "left";
+  align?: "center" | "left" | "right";
   rule?: boolean;
   delay?: number;
   play?: boolean;
@@ -40,18 +40,18 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
     show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: delay + i * 0.08 } },
   });
   const scriptVariants: Variants = {
-    hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
-    show: { clipPath: "inset(-20% 0% -20% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
+    hidden: { clipPath: "inset(-25% 0% -25% 100%)" },
+    show: { clipPath: "inset(-25% 0% -25% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
   };
 
   return (
-    <div className={cn("flex w-full flex-col", align === "center" ? "items-center text-center" : "items-start text-left")}>
+    <div className={cn("flex w-full flex-col", align === "center" ? "items-center text-center" : align === "left" ? "items-end text-left" : "items-start text-right")}>
       <motion.div className="relative" {...trigger}>
         {words.length > 0 && (
-          <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] [overflow-wrap:anywhere]", className)}>
+          <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] leading-[1.15] [overflow-wrap:anywhere]", className)}>
             <div ref={wordsRef} aria-hidden="true">
               {words.flatMap((word, i) => [
-                <div key={i} data-word className="inline-block overflow-hidden -mt-[0.3em] pt-[0.3em] pb-[0.06em] align-top">
+                <div key={i} data-word className="inline-block overflow-hidden -mt-[0.35em] pt-[0.35em] pb-[0.12em] align-top">
                   <motion.div className="block" variants={lineVariants(lineOf[i] ?? 0)}>
                     {word}
                   </motion.div>
@@ -65,8 +65,8 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
           <motion.p
             aria-hidden={words.length ? true : undefined}
             className={cn(
-              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.62)] leading-none tracking-normal normal-case",
-              words.length ? "ml-auto mt-[0.1em] w-max -rotate-6" : "relative",
+              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.6)] leading-[1.2] tracking-normal italic",
+              words.length ? "mr-auto mt-[0.1em] w-max rotate-3" : "relative",
               scriptClassName,
             )}
             variants={scriptVariants}

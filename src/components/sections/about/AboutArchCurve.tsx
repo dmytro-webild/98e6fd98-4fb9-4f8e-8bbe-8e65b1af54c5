@@ -69,13 +69,13 @@ const AboutArchCurve = ({
             </defs>
             <motion.text
               fill="currentColor"
-              fontSize={54}
+              fontSize={56}
               textAnchor="middle"
-              className="uppercase [font-family:var(--font-heading)]"
-              initial={reduce ? false : { letterSpacing: "0em" }}
-              whileInView={{ letterSpacing: "0.35em" }}
+              className="[font-family:var(--font-heading)]"
+              initial={reduce ? false : { opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 2.2, ease: EASE }}
+              transition={{ duration: 1.2, ease: EASE }}
             >
               <textPath href={`#${pathId}`} startOffset="50%">
                 {title}
@@ -99,7 +99,7 @@ const AboutArchCurve = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.8, ease: EASE }}
-              className="max-w-[16rem] text-balance text-center text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]"
+              className="max-w-[18rem] text-balance text-center text-[length:var(--text-label)] font-semibold leading-[1.6]"
             >
               {label}
             </motion.p>
@@ -108,7 +108,7 @@ const AboutArchCurve = ({
       </div>
 
       <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-[var(--section-space)]">
-        {placeTitle && <EraTitle text={placeTitle} className="uppercase" />}
+        {placeTitle && <EraTitle text={placeTitle} />}
 
         {count > 0 && (
           <motion.div
@@ -143,35 +143,35 @@ const AboutArchCurve = ({
           <div className="mt-6 flex items-center gap-6">
             <button
               type="button"
-              aria-label="Previous photo"
+              aria-label="الصورة السابقة"
               onClick={() => go(-1)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
             >
               <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
-                <path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth={1} />
+                <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth={1} />
               </svg>
             </button>
             <div className="flex items-center gap-4">
-              <p className="text-[length:var(--text-label)] font-semibold tabular-nums">{current + 1}</p>
+              <p dir="ltr" className="text-[length:var(--text-label)] font-semibold tabular-nums">{current + 1}</p>
               <div aria-hidden="true" className="h-px w-16 bg-current/40">
                 <motion.div
                   key={current}
                   initial={reduce ? false : { scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: reduce ? 0 : 5, ease: "linear" }}
-                  className="h-px w-full origin-left bg-current"
+                  className="h-px w-full origin-right bg-current"
                 />
               </div>
-              <p aria-hidden="true" className="text-[length:var(--text-label)] font-semibold tabular-nums">{count}</p>
+              <p aria-hidden="true" dir="ltr" className="text-[length:var(--text-label)] font-semibold tabular-nums">{count}</p>
             </div>
             <button
               type="button"
-              aria-label="Next photo"
+              aria-label="الصورة التالية"
               onClick={() => go(1)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
             >
               <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
-                <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth={1} />
+                <path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth={1} />
               </svg>
             </button>
           </div>
@@ -183,7 +183,7 @@ const AboutArchCurve = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="mt-[clamp(2.5rem,5vw,4rem)] max-w-[34rem] text-balance text-center text-[length:var(--text-body)] leading-[1.55]"
+            className="mt-[clamp(2.5rem,5vw,4rem)] max-w-[34rem] text-balance text-center text-[length:var(--text-body)] leading-[1.7]"
           >
             {description}
           </motion.p>
@@ -194,7 +194,7 @@ const AboutArchCurve = ({
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-6 text-center text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]"
+            className="mt-6 text-center text-[length:var(--text-label)] font-semibold"
           >
             {note}
           </motion.p>

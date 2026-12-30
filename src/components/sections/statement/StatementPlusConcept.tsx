@@ -51,7 +51,7 @@ const StatementPlusConcept = ({
           loading="lazy"
           decoding="async"
           style={reduce ? undefined : { y: cutoutY }}
-          className="pointer-events-none absolute -left-[4vw] -top-[6%] w-[42vw] max-w-[34rem] object-contain lg:w-[28vw]"
+          className="pointer-events-none absolute -right-[4vw] -top-[6%] w-[42vw] max-w-[34rem] object-contain lg:w-[28vw]"
         />
       )}
 
@@ -62,7 +62,7 @@ const StatementPlusConcept = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]"
+            className="text-[length:var(--text-label)] font-semibold"
           >
             {label}
           </motion.p>
@@ -71,7 +71,7 @@ const StatementPlusConcept = ({
         {words.length > 0 && (
           <h2
             aria-label={title}
-            className="mt-[clamp(1.5rem,3vw,2.5rem)] max-w-[10.5em] text-[length:clamp(2rem,1.2rem+2.9vw,3.5rem)] uppercase leading-[0.98] tracking-[-0.01em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+            className="mt-[clamp(1.5rem,3vw,2.5rem)] max-w-[18em] text-[length:clamp(2rem,1.2rem+2.6vw,3.25rem)] leading-[1.25] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
           >
             <motion.div ref={wordsRef} aria-hidden="true" initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.5 }}>
               {words.flatMap((word, i) => {
@@ -80,15 +80,15 @@ const StatementPlusConcept = ({
                 const end = i === words.length - 1 || (lineOf[i + 1] ?? 0) !== line;
                 return [
                   <div key={i} data-word className="relative inline-block align-top">
-                    <div className="block [clip-path:inset(-0.3em_0_0)] pb-[0.08em]">
+                    <div className="block [clip-path:inset(-0.35em_0_0)] pb-[0.12em]">
                       <motion.div variants={variants} className="block">
                         {word}
                       </motion.div>
                     </div>
                     {end && (
-                      <div className="absolute left-full top-0 overflow-hidden pb-[0.08em] pl-[0.15em]">
+                      <div className="absolute right-full top-0 overflow-hidden pb-[0.12em] pr-[0.2em]">
                         <motion.div variants={variants} className="block">
-                          <sup className="align-[0.9em] text-[0.32em] leading-none">+</sup>
+                          <sup className="align-[0.7em] text-[0.34em] leading-none">+</sup>
                         </motion.div>
                       </div>
                     )}
@@ -106,7 +106,7 @@ const StatementPlusConcept = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="mt-[clamp(2rem,4vw,3.5rem)] max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+            className="mt-[clamp(2rem,4vw,3.5rem)] max-w-[32rem] text-balance text-[length:var(--text-body)] leading-[1.7] text-muted-foreground"
           >
             {description}
           </motion.p>

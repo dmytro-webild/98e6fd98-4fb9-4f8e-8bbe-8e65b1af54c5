@@ -70,9 +70,8 @@ const HeroArchPoster = ({
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
-  const offsets = words.map((_, wi) => words.slice(0, wi).join("").length);
   const start = opening ? introDelay + DIVE_AT + 0.05 : introDelay;
-  const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.join("").length * 0.03 + 0.4;
+  const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.length * 0.1 + 0.4;
   const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
   const ticker = marquee.length ? marquee : [""];
 
@@ -101,18 +100,21 @@ const HeroArchPoster = ({
     my.set(0);
   };
 
-  const letters = (text: string, from: number, step: number) =>
-    Array.from(text).map((ch, i) => (
-      <motion.div
-        key={i}
-        className="inline-block whitespace-pre"
-        initial={{ y: "105%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 0.6, ease: EASE_OUT, delay: introDelay + from + i * step }}
-      >
-        {ch}
-      </motion.div>
-    ));
+  const revealWords = (text: string, from: number, step: number) =>
+    text
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word, i) => (
+        <motion.span
+          key={`${word}-${i}`}
+          className="inline-block whitespace-nowrap"
+          initial={{ y: "110%" }}
+          animate={{ y: "0%" }}
+          transition={{ duration: 0.6, ease: EASE_OUT, delay: introDelay + from + i * step }}
+        >
+          {word}
+        </motion.span>
+      ));
 
   return (
     <section ref={track} aria-label="Hero" className="sticky top-0 z-[-1] h-svh bg-deep text-deep-foreground">
@@ -149,25 +151,32 @@ const HeroArchPoster = ({
             </motion.div>
             <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
               {labelLeft && (
-                <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                  {letters(labelLeft, 0.35, 0.04)}
+                <div className="absolute left-[calc(50%+clamp(8rem,16vw,15rem))] hidden gap-[0.35em] overflow-hidden text-[length:var(--text-label)] lg:flex">
+                  {revealWords(labelLeft, 0.35, 0.08)}
                 </div>
               )}
               <div className="relative flex flex-col items-center">
-                <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
+                <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] leading-[1.15]">
                   {words.flatMap((word, wi) => [
-                    <div key={wi} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.3em] pt-[0.3em] pb-[0.04em] align-top">
-                      {letters(word, 0.2 + wi * 0.12, 0.025)}
+                    <div key={wi} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.35em] pt-[0.35em] pb-[0.12em] align-top">
+                      <motion.span
+                        className="inline-block whitespace-nowrap"
+                        initial={{ y: "110%" }}
+                        animate={{ y: "0%" }}
+                        transition={{ duration: 0.6, ease: EASE_OUT, delay: introDelay + 0.2 + wi * 0.12 }}
+                      >
+                        {word}
+                      </motion.span>
                     </div>,
                     wi < words.length - 1 ? " " : null,
                   ])}
                 </div>
                 {script && (
                   <motion.p
-                    initial={{ clipPath: "inset(-30% 100% -30% 0%)" }}
+                    initial={{ clipPath: "inset(-30% 0% -30% 100%)" }}
                     animate={{ clipPath: "inset(-30% 0% -30% 0%)" }}
                     transition={{ duration: 0.8, ease: EASE_RISE, delay: introDelay + 0.55 }}
-                    className="mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case"
+                    className="mt-[0.1em] self-start rotate-3 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] italic"
                   >
                     {script}
                   </motion.p>
@@ -182,8 +191,8 @@ const HeroArchPoster = ({
                 </div>
               </div>
               {labelRight && (
-                <div className="absolute left-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden whitespace-nowrap text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                  {letters(labelRight, 0.35, 0.04)}
+                <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden gap-[0.35em] overflow-hidden whitespace-nowrap text-[length:var(--text-label)] lg:flex">
+                  {revealWords(labelRight, 0.35, 0.08)}
                 </div>
               )}
             </div>
@@ -191,10 +200,10 @@ const HeroArchPoster = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: introDelay + 0.6 }}
-              className="absolute inset-x-0 bottom-[2rem] flex flex-col items-center gap-1 text-center text-[0.5625rem] font-semibold uppercase tracking-[0.18em] lg:bottom-[2.5rem]"
+              className="absolute inset-x-0 bottom-[2rem] flex flex-col items-center gap-1 text-center text-[0.6875rem] font-semibold lg:bottom-[2.5rem]"
             >
               <p>{title}</p>
-              <p className="opacity-70">{[labelLeft, labelRight].filter(Boolean).join(" ")}</p>
+              <p className="opacity-70">{[labelLeft, labelRight].filter(Boolean).join(" · ")}</p>
             </motion.div>
           </motion.div>
         )}
@@ -256,27 +265,24 @@ const HeroArchPoster = ({
                   initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+                  className="font-[family-name:var(--font-heading)] text-[length:6vw] leading-[1.2] lg:text-[clamp(1rem,1.5vw,1.375rem)]"
                 >
                   {labelLeft}
                 </motion.p>
               </div>
               <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
-                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
+                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(20vw,var(--fit))] leading-[1.15] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
                   <div aria-hidden="true">
                     {words.flatMap((word, wi) => [
-                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.3em] pt-[0.3em] pb-[0.04em] align-top">
-                        {Array.from(word).map((ch, ci) => (
-                          <motion.div
-                            key={ci}
-                            className="inline-block whitespace-pre"
-                            initial={reduce ? false : { y: "120%" }}
-                            animate={{ y: "0%" }}
-                            transition={{ duration: 0.7, ease: EASE_OUT, delay: start + (offsets[wi] + ci) * 0.025 }}
-                          >
-                            {ch}
-                          </motion.div>
-                        ))}
+                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.35em] pt-[0.35em] pb-[0.12em] align-top">
+                        <motion.span
+                          className="inline-block whitespace-nowrap"
+                          initial={reduce ? false : { y: "120%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ duration: 0.7, ease: EASE_OUT, delay: start + wi * 0.1 }}
+                        >
+                          {word}
+                        </motion.span>
                       </div>,
                       wi < words.length - 1 ? " " : null,
                     ])}
@@ -285,10 +291,10 @@ const HeroArchPoster = ({
                 {script && (
                   <motion.p
                     aria-hidden="true"
-                    initial={reduce ? false : { clipPath: "inset(-20% 100% -20% 0%)" }}
-                    animate={{ clipPath: "inset(-20% 0% -20% 0%)" }}
+                    initial={reduce ? false : { clipPath: "inset(-25% 0% -25% 100%)" }}
+                    animate={{ clipPath: "inset(-25% 0% -25% 0%)" }}
                     transition={{ duration: 0.9, ease: EASE_RISE, delay: scriptDelay }}
-                    className="pointer-events-none mt-[0.1em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 lg:text-[length:calc(var(--text-display)*0.5)]"
+                    className="pointer-events-none mt-[0.1em] self-start whitespace-nowrap font-[family-name:var(--font-script)] text-[length:11vw] leading-[1.2] italic rotate-3 lg:text-[length:calc(var(--text-display)*0.48)]"
                   >
                     {script}
                   </motion.p>
@@ -299,7 +305,7 @@ const HeroArchPoster = ({
                   initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:6vw] uppercase leading-none lg:text-[clamp(1rem,1.5vw,1.375rem)]"
+                  className="font-[family-name:var(--font-heading)] text-[length:6vw] leading-[1.2] lg:text-[clamp(1rem,1.5vw,1.375rem)]"
                 >
                   {labelRight}
                 </motion.p>
@@ -313,11 +319,11 @@ const HeroArchPoster = ({
                 transition={{ duration: 0.8, delay: restDelay }}
                 className="mt-[clamp(2.5rem,6vh,4rem)] w-[min(100%,22rem)] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)]"
               >
-                <div className="flex w-max animate-[marquee-horizontal_32s_linear_infinite] motion-reduce:animate-none">
+                <div className="flex w-max animate-[marquee-horizontal-reverse_32s_linear_infinite] motion-reduce:animate-none">
                   {[0, 1].map((copy) => (
                     <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0">
                       {[...ticker, ...ticker, ...ticker].map((word, i) => (
-                        <p key={i} className="shrink-0 px-[1rem] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80">
+                        <p key={i} className="shrink-0 px-[1rem] text-[length:var(--text-label)] opacity-80">
                           {word} ·
                         </p>
                       ))}
@@ -353,7 +359,7 @@ const HeroArchPoster = ({
                   className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
                 />
               </svg>
-              <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{cta.text}</p>
+              <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] leading-[1.35]">{cta.text}</p>
             </motion.a>
           )}
         </motion.div>
