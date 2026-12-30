@@ -50,8 +50,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "رمادي رملي", hex: "#a89f94" },
     ],
     price: "4,850 د.ل",
-    imageSrc: "photo://modern luxury king size oak wood bed warm beige linen bedroom",
-    imageAlt: "سرير السنديان الملكي بإطار خشبي ومفروشات بيج دافئة",
+    imageSrc: "https://img.b2bpic.net/free-photo/white-comfortable-pillow-decoration-interior-bedroom_74190-11122.jpg",
+    imageAlt: "modern luxury oak wood bed beige linen",
   },
   {
     id: "bedroom-minimal-wardrobe",
@@ -66,8 +66,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "بني إسبريسو", hex: "#3e2b20" },
     ],
     price: "5,400 د.ل",
-    imageSrc: "photo://modern minimalist wooden wardrobe closet warm beige bedroom interior",
-    imageAlt: "خزانة ملابس خشبية بتصميم عصري هادئ داخل غرفة نوم",
+    imageSrc: "https://img.b2bpic.net/free-photo/builtin-wooden-workspace-inside-cabinet-stylish-office-interior-design_169016-72683.jpg",
+    imageAlt: "wooden wardrobe",
   },
   {
     id: "bedroom-walnut-dresser",
@@ -81,8 +81,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "عسلي دافئ", hex: "#a67b52" },
     ],
     price: "2,250 د.ل",
-    imageSrc: "photo://modern walnut wood bedroom dresser vanity mirror warm lighting",
-    imageAlt: "تسريحة من خشب الجوز الطبيعي مع مرآة وإضاءة دافئة",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-bathroom-vanity-with-round-mirror-pendant-lights_23-2152007066.jpg",
+    imageAlt: "walnut wood bedroom dresser vanity mirror",
   },
 
   // صالونات (3)
@@ -99,8 +99,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "فحمي دافئ", hex: "#4a4540" },
     ],
     price: "7,900 د.ل",
-    imageSrc: "photo://luxury warm beige linen sectional sofa living room modern interior",
-    imageAlt: "طقم صالون زاوية من الكتان البيج في غرفة معيشة عصرية",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-living-room-interior-design_23-2150794660.jpg",
+    imageAlt: "sectional sofa",
   },
   {
     id: "living-velvet-sofa",
@@ -115,8 +115,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "أخضر مريمي", hex: "#8e9a89" },
     ],
     price: "4,350 د.ل",
-    imageSrc: "photo://modern cream velvet three seater sofa dark wood legs living room",
-    imageAlt: "أريكة ثلاثية من المخمل الكريمي بأرجل خشبية داكنة",
+    imageSrc: "https://img.b2bpic.net/free-photo/luxury-modern-living-room-with-elegant-decor-generated-by-ai_188544-21290.jpg?_wi=1",
+    imageAlt: "modern cream velvet three seater sofa dark wood legs living room",
   },
   {
     id: "living-leather-armchair",
@@ -130,8 +130,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "بني محروق", hex: "#4c2f1f" },
     ],
     price: "1,950 د.ل",
-    imageSrc: "photo://mid century modern leather armchair wood frame warm sunlit living room",
-    imageAlt: "كرسي استرخاء جلدي فاخر بإطار خشبي في ضوء الشمس",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-elegant-home-interior_23-2151913983.jpg",
+    imageAlt: "mid century leather armchair wood frame",
   },
 
   // سفر (3)
@@ -147,8 +147,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "جوزي مدخن", hex: "#543b2a" },
     ],
     price: "6,400 د.ل",
-    imageSrc: "photo://modern solid oak dining table eight chairs warm neutral dining room",
-    imageAlt: "طاولة سفرة من خشب البلوط الطبيعي مع ثمانية كراسٍ",
+    imageSrc: "https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-6426.jpg",
+    imageAlt: "solid oak dining table eight chairs",
   },
   {
     id: "dining-round-marble-table",
@@ -162,8 +162,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "ترافرتين بيج", hex: "#d4c3aa" },
     ],
     price: "5,100 د.ل",
-    imageSrc: "photo://round marble dining table wooden chairs warm minimalist interior",
-    imageAlt: "طاولة سفرة رخامية دائرية محاطة بكراسٍ خشبية أنيقة",
+    imageSrc: "https://img.b2bpic.net/free-photo/cafe-product-backdrop-sofa-table_53876-145577.jpg",
+    imageAlt: "table",
   },
   {
     id: "dining-walnut-sideboard",
@@ -177,8 +177,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "سنديان رمادي", hex: "#8e8275" },
     ],
     price: "3,150 د.ل",
-    imageSrc: "photo://modern walnut wood dining room sideboard credenza warm minimal decor",
-    imageAlt: "بوفيه سفرة من خشب الجوز بتصميم بسيط وديكورات دافئة",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-styled-small-entryway_23-2150712953.jpg",
+    imageAlt: "walnut wood dining room sideboard credenza",
   },
 
   // مطابخ (3)
@@ -194,8 +194,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "رمادي دافئ", hex: "#7d776f" },
     ],
     price: "14,800 د.ل",
-    imageSrc: "photo://modern luxury walnut wood kitchen cabinets marble countertop warm lighting",
-    imageAlt: "مطبخ عصري من خشب الجوز مع سطح رخامي وإضاءة دافئة",
+    imageSrc: "https://img.b2bpic.net/free-photo/minimalist-kitchen-interior-design_23-2151008723.jpg",
+    imageAlt: "luxury walnut wood kitchen cabinets marble countertop",
   },
   {
     id: "kitchen-cream-island",
@@ -210,8 +210,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "زيتوني ناعم", hex: "#838774" },
     ],
     price: "16,500 د.ل",
-    imageSrc: "photo://modern cream beige kitchen with wooden island warm minimal design",
-    imageAlt: "مطبخ كريمي أنيق مع جزيرة وسطية خشبية",
+    imageSrc: "https://img.b2bpic.net/free-photo/expressive-pretty-woman-posing_344912-808.jpg",
+    imageAlt: "cream kitchen with wooden island",
   },
   {
     id: "kitchen-minimal-oak",
@@ -225,8 +225,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "أبيض عاجي", hex: "#f3efe6" },
     ],
     price: "11,200 د.ل",
-    imageSrc: "photo://minimalist oak wood kitchen cabinetry built in shelves neutral palette",
-    imageAlt: "خزائن مطبخ مدمجة من خشب البلوط بألوان محايدة دافئة",
+    imageSrc: "https://img.b2bpic.net/free-photo/kitchen-sink-with-black-faucet-wooden-countertop-modern-kitchen-design_169016-71980.jpg",
+    imageAlt: "minimalist oak wood kitchen cabinetry",
   },
 
   // مكاتب (3)
@@ -242,8 +242,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "سنديان دافئ", hex: "#b8956a" },
     ],
     price: "3,850 د.ل",
-    imageSrc: "photo://modern executive walnut wood desk home office warm neutral interior",
-    imageAlt: "مكتب تنفيذي من خشب الجوز في غرفة عمل منزلية أنيقة",
+    imageSrc: "https://img.b2bpic.net/free-photo/view-modern-futuristic-work-space-with-furniture_23-2151797702.jpg",
+    imageAlt: "executive walnut wood desk home office",
   },
   {
     id: "office-wooden-bookshelf",
@@ -257,8 +257,8 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "إسبريسو", hex: "#3c2a1f" },
     ],
     price: "3,200 د.ل",
-    imageSrc: "photo://modern floor to ceiling wooden bookshelf library warm home office",
-    imageAlt: "مكتبة كتب جدارية خشبية ممتدة من الأرض حتى السقف",
+    imageSrc: "https://img.b2bpic.net/free-photo/cozy-lively-home-interior-design_23-2151118894.jpg",
+    imageAlt: "floor to ceiling wooden bookshelf library",
   },
   {
     id: "office-leather-chair",
@@ -272,7 +272,7 @@ export const PRODUCTS: FurnitureProduct[] = [
       { name: "أسود مطفي", hex: "#2f2b28" },
     ],
     price: "1,750 د.ل",
-    imageSrc: "photo://ergonomic tan leather home office chair wooden accents warm studio",
-    imageAlt: "كرسي مكتب مريح من الجلد الطبيعي مع تفاصيل خشبية",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-young-woman-manager-works-office-uses-laptop-works-from-coworking-space_1258-195298.jpg",
+    imageAlt: "ergonomic tan leather office chair",
   },
 ];
