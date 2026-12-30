@@ -1,0 +1,11 @@
+src/components/Layout.tsx
+src/components/SiteLogo.tsx
+src/components/navbars/NavbarSealCorner.tsx
+src/components/sections/about/AboutArchCurve.tsx
+src/components/sections/contact/ContactPlumForm.tsx
+src/components/sections/faq/FaqPlusAccordion.tsx
+src/components/sections/features/ServicesNightList.tsx
+src/components/sections/footer/FooterPlumPhone.tsx
+src/components/sections/hero/HeroArchPoster.tsx
+src/components/sections/statement/StatementPlusConcept.tsx
+src/pages/HomePage.tsx
